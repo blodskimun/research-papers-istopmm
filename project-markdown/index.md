@@ -1,6 +1,6 @@
 # Project paper Markdown
 
-Generated from immutable project releases. Commit these files to retain their history in Git.
+Current generated draft and published views; use Git to retain their history. Earlier release-stamped exports are retained.
 
 ## 10-1001-jamaoncol-2025-1285-e0e24d277ee8
 
@@ -70,6 +70,7 @@ Generated from immutable project releases. Commit these files to retain their hi
 
 - [draft-2f496df2f6bf772fc5c967556c640321ebc678152af15f12b2b52155cf80cd17](10-1002-hem3-70053-ba6e1b329a27/draft-2f496df2f6bf772fc5c967556c640321ebc678152af15f12b2b52155cf80cd17.md)
 - [draft-820de9a20b344b3be124396319f91a508ab3ddae80d88271fe013b89b2619abc](10-1002-hem3-70053-ba6e1b329a27/draft-820de9a20b344b3be124396319f91a508ab3ddae80d88271fe013b89b2619abc.md)
+- [draft](10-1002-hem3-70053-ba6e1b329a27/draft.md)
 - [published-b08d33e4a2f1e405bbc6ef077226ec351367a63bafc56a8a44a5616f0345ba4e](10-1002-hem3-70053-ba6e1b329a27/published-b08d33e4a2f1e405bbc6ef077226ec351367a63bafc56a8a44a5616f0345ba4e.md)
 
 ## 10-1002-jha2-70363-f8294ad2bc4b
@@ -1361,6 +1362,7 @@ Generated from immutable project releases. Commit these files to retain their hi
 ## 10-3389-fimmu-2022-876271-45ace6b32348
 
 - [draft-820de9a20b344b3be124396319f91a508ab3ddae80d88271fe013b89b2619abc](10-3389-fimmu-2022-876271-45ace6b32348/draft-820de9a20b344b3be124396319f91a508ab3ddae80d88271fe013b89b2619abc.md)
+- [draft](10-3389-fimmu-2022-876271-45ace6b32348/draft.md)
 
 ## 10-3389-fimmu-2023-1062376-1f1ee71f37e3
 

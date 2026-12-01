@@ -1,4 +1,24 @@
 import { Node } from '@tiptap/core';
+import StarterKit from '@tiptap/starter-kit';
+
+export const PaperStarterKit = StarterKit.extend({
+  addExtensions() {
+    return this.parent().map(extension => extension.name === 'paragraph' ? extension.extend({
+      parseMarkdown(token, helpers) {
+        if (token.tokens?.length === 1 && token.tokens[0].type === 'image') {
+          return helpers.createNode('paragraph', undefined, helpers.parseInline(token.tokens));
+        }
+        return this.parent(token, helpers);
+      },
+    }) : extension);
+  },
+});
+
+export function assertMarkdownRoundTrip(markdown, original, serialized) {
+  if (markdown.instance.parse(original) !== markdown.instance.parse(serialized)) {
+    throw new Error('This draft contains Markdown not supported by visual editing. Use Markdown source to preserve it.');
+  }
+}
 
 export function inspectMarkdownImages(text, tokens) {
   const images = [];

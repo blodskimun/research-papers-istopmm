@@ -1,8 +1,7 @@
 import { Editor } from '@tiptap/core';
-import StarterKit from '@tiptap/starter-kit';
 import { Markdown } from '@tiptap/markdown';
 import { TableKit } from '@tiptap/extension-table';
-import { inspectMarkdownImages, MarkdownImage } from './markdown-image.js';
+import { assertMarkdownRoundTrip, inspectMarkdownImages, MarkdownImage, PaperStarterKit } from './markdown-image.js';
 
 const source = document.querySelector('#edit-text');
 const form = source?.form;
@@ -17,6 +16,7 @@ if (source && form && shell && toolbar && visual && status) {
   let visualMode = true;
   let changed = false;
   const wholeDocument = form.elements.scope.value === 'document';
+  const plainDocument = form.elements.scope.value === 'document_plain';
   const buttons = [...toolbar.querySelectorAll('[data-command]')];
 
   function parsePages(text) {
@@ -75,7 +75,7 @@ if (source && form && shell && toolbar && visual && status) {
       section.className = 'visual-page';
       const label = document.createElement('p');
       label.className = 'meta';
-      label.textContent = wholeDocument ? `Page ${index + 1}` : 'Page text';
+      label.textContent = wholeDocument ? `Page ${index + 1}` : plainDocument ? 'Document text' : 'Page text';
       const element = document.createElement('div');
       section.append(label, element);
       visual.append(section);
@@ -83,7 +83,7 @@ if (source && form && shell && toolbar && visual && status) {
         element,
         injectCSS: false,
         extensions: [
-          StarterKit.configure({
+          PaperStarterKit.configure({
             link: { openOnClick: false, autolink: false, defaultProtocol: 'https' },
             underline: false,
           }),
@@ -93,17 +93,23 @@ if (source && form && shell && toolbar && visual && status) {
         ],
         content: page.text,
         contentType: 'markdown',
-        editorProps: { attributes: { role: 'textbox', 'aria-label': `Visual text for page ${index + 1}`, 'aria-multiline': 'true' } },
+        editorProps: { attributes: { role: 'textbox', 'aria-label': plainDocument ? 'Visual document text' : `Visual text for page ${index + 1}`, 'aria-multiline': 'true' } },
         onFocus: ({ editor }) => { active = editor; updateToolbar(); },
         onSelectionUpdate: updateToolbar,
         onUpdate: () => { page.dirty = true; syncSource(); markChanged(); updateToolbar(); },
       });
+      try {
+        page.editor.state.doc.check();
+      } catch {
+        throw new Error('This draft has a structure not supported by visual editing. Use Markdown source to preserve it.');
+      }
       const expectedImages = inspectMarkdownImages(page.text, page.editor.markdown.instance.lexer(page.text));
       const images = [];
       page.editor.state.doc.descendants(node => {
         if (node.type.name === 'markdownImage') images.push(node.attrs.raw);
       });
       const roundTrip = page.editor.getMarkdown();
+      if (plainDocument) assertMarkdownRoundTrip(page.editor.markdown, page.text, roundTrip);
       let position = 0;
       if (JSON.stringify(expectedImages) !== JSON.stringify(images) ||
           images.some(image => {
@@ -139,7 +145,8 @@ if (source && form && shell && toolbar && visual && status) {
     visual.hidden = false;
     toolbar.hidden = false;
     document.querySelector('label[for="edit-text"]').hidden = true;
-    status.textContent = 'Visual editing. Page boundaries are protected; formatting is saved as Markdown.';
+    status.textContent = plainDocument ? 'Visual editing. Formatting is saved as Markdown.' :
+      'Visual editing. Page boundaries are protected; formatting is saved as Markdown.';
   } catch (error) {
     visualMode = false;
     showError(error);
@@ -197,7 +204,8 @@ if (source && form && shell && toolbar && visual && status) {
     visual.hidden = !visualMode;
     toolbar.hidden = !visualMode;
     event.target.textContent = visualMode ? 'Edit Markdown source' : 'Use visual editor';
-    status.textContent = visualMode ? 'Visual editing; page boundaries are protected.' : 'Markdown source; keep page markers unchanged.';
+    status.textContent = plainDocument ? (visualMode ? 'Visual editing.' : 'Markdown source.') :
+      (visualMode ? 'Visual editing; page boundaries are protected.' : 'Markdown source; keep page markers unchanged.');
   });
   for (const button of document.querySelectorAll('[data-editor-width]')) {
     button.addEventListener('click', () => {
