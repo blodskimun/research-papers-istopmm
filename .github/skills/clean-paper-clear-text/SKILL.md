@@ -61,6 +61,11 @@ clear text. For adding/registering a new paper or attaching a PDF, use
 
 ## Learnings
 
+- Keep section prose uninterrupted by moving its tables and figures, with their
+  captions and notes, to the end of the section or subsection where they appear
+  in the paper's reading order, rather than assigning them based only on their
+  subject or callouts. For example, a table encountered at the end of the
+  Introduction belongs there even if Results discusses it; retain all callouts.
 - Saving marker-free text creates a document-level draft; legacy page-based
   evidence remains live until explicit publication. The conversion does not
   repair paragraphs or verify reading order, and document citations must not
