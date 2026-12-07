@@ -70,6 +70,11 @@ clear text. For adding/registering a new paper or attaching a PDF, use
   evidence remains live until explicit publication. The conversion does not
   repair paragraphs or verify reading order, and document citations must not
   claim a PDF page.
+- For figures, inspect the PDF's embedded image objects on each figure page;
+  do not infer that an image is unavailable from the page view or extracted
+  text alone. A PDF-page link is only a fallback when no suitable embedded
+  image exists. After saving, confirm each expected figure image actually
+  loads in the rendered draft under its matching caption.
 
 ## Related documentation
 
