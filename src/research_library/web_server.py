@@ -897,6 +897,9 @@ main.library-page{max-width:none}
 .paper-content-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .paper-clear-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
 .paper-clear-text.markdown{white-space:normal}
+.markdown-table-scroll th,.markdown-table-scroll td{overflow-wrap:normal}
+.markdown-table-scroll th{white-space:normal}
+.markdown-table-scroll thead th:first-child:nth-last-child(n+4){min-width:12rem}
 .paper-editor-page{max-width:none}
 main form.paper-edit-form{max-width:none;width:100%;display:block}
 .paper-edit-form>label,.paper-edit-form>input,.paper-edit-form>textarea{display:block;max-width:48rem}
